@@ -2,6 +2,7 @@ package lk.ijse.back_end.controller;
 
 import lk.ijse.back_end.dto.APIResponse;
 import lk.ijse.back_end.dto.DonorAppointmentDTO;
+import lk.ijse.back_end.dto.UserProfileDTO;
 import lk.ijse.back_end.service.DonorAppointmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -24,8 +25,15 @@ public class DonorAppointmentController {
 
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<List<DonorAppointmentDTO>> getAllAppointments() {
-        return ResponseEntity.ok(service.getAllAppointments());
+    @GetMapping("/{email}")
+    public ResponseEntity<APIResponse> getProfile(@PathVariable String email) {
+
+        System.out.println("Dashboard GetProfile");
+
+        UserProfileDTO profile = service.getProfile(email);
+
+        System.out.println("profile.toString() "+ profile.toString());
+        APIResponse response = new APIResponse(200, "User profile fetched successfully", profile);
+        return ResponseEntity.status(201).body(response);
     }
 }

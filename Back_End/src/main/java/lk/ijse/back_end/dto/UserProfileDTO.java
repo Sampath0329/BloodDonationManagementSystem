@@ -10,6 +10,7 @@ import java.util.List;
 @Setter
 @Builder
 public class UserProfileDTO {
+    private Long id;
     private String email;
     private String bloodGroup;
     private String nicId;
@@ -24,7 +25,8 @@ public class UserProfileDTO {
     @Override
     public String toString() {
         return "UserProfileDTO{" +
-                "email='" + email + '\'' +
+                "id=" + id +
+                ", email='" + email + '\'' +
                 ", bloodGroup='" + bloodGroup + '\'' +
                 ", nicId='" + nicId + '\'' +
                 ", drivingLicenseId='" + drivingLicenseId + '\'' +
@@ -36,3 +38,4 @@ public class UserProfileDTO {
                 '}';
     }
 }
+

@@ -1,6 +1,7 @@
 package lk.ijse.back_end.service.impl;
 
 import lk.ijse.back_end.dto.DonorAppointmentDTO;
+import lk.ijse.back_end.dto.UserProfileDTO;
 import lk.ijse.back_end.entity.DonorAppointment;
 import lk.ijse.back_end.entity.UserProfile;
 import lk.ijse.back_end.repo.DonorAppointmentRepo;
@@ -21,6 +22,7 @@ public class DonorAppointmentServiceImpl implements DonorAppointmentService {
     private final DonorAppointmentRepo donorAppointmentRepo;
     private final ModelMapper mapper;
     private final UserProfileRepository userProfileRepo;
+    private final UserProfileService userProfileService;
 
     @Override
     public DonorAppointmentDTO saveAppointment(DonorAppointmentDTO dto) {
@@ -50,5 +52,10 @@ public class DonorAppointmentServiceImpl implements DonorAppointmentService {
         return donorAppointmentRepo.findAll().stream()
                 .map(appointment -> mapper.map(appointment, DonorAppointmentDTO.class))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserProfileDTO getProfile(String email) {
+        return userProfileService.getProfile(email);
     }
 }

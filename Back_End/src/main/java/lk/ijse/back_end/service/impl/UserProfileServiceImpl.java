@@ -1,8 +1,10 @@
 package lk.ijse.back_end.service.impl;
 
 
+import lk.ijse.back_end.dto.DonorAppointmentDTO;
 import lk.ijse.back_end.dto.PasswordChangeRequest;
 import lk.ijse.back_end.dto.UserProfileDTO;
+import lk.ijse.back_end.entity.DonorAppointment;
 import lk.ijse.back_end.entity.User;
 import lk.ijse.back_end.entity.UserProfile;
 import lk.ijse.back_end.repo.UserProfileRepository;
@@ -25,37 +27,45 @@ public class UserProfileServiceImpl implements UserProfileService {
 
     @Override
     public UserProfileDTO saveOrUpdateProfile(UserProfileDTO dto) {
-
-        // Fetch the user by email
+        // Fetch the user
         User user = userRepository.findByEmail(dto.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Check if profile exists
+        // Fetch existing profile
         UserProfile profile = userProfileRepository.findByUser_Email(dto.getEmail());
         if (profile == null) {
             profile = new UserProfile();
-            profile.setUser(user); // set user manually
+            profile.setUser(user);
         }
 
-        // Configure ModelMapper to skip id and user
-        modelMapper.typeMap(UserProfileDTO.class, UserProfile.class)
-                .addMappings(mapper -> {
-                    mapper.skip(UserProfile::setId);
-                    mapper.skip(UserProfile::setUser);
-                });
+        // Manually map fields (avoid overwriting appointments)
+        profile.setBloodGroup(dto.getBloodGroup());
+        profile.setNicId(dto.getNicId());
+        profile.setDrivingLicenseId(dto.getDrivingLicenseId());
+        profile.setContact(dto.getContact());
+        profile.setAge(dto.getAge());
+        profile.setAddress(dto.getAddress());
+        profile.setGender(dto.getGender());
 
-        // Map DTO fields onto existing entity
-        modelMapper.map(dto, profile);
+        // ✅ Handle appointments safely
+        if (dto.getAppointments() != null) {
+            profile.getAppointments().clear();
+            for (DonorAppointmentDTO appDto : dto.getAppointments()) {
+                DonorAppointment appointment = modelMapper.map(appDto, DonorAppointment.class);
+                appointment.setUserProfile(profile); // no lambda issues
+                profile.getAppointments().add(appointment);
+            }
+        }
 
         // Save entity
         UserProfile savedProfile = userProfileRepository.save(profile);
 
-        // Map back to DTO (set email manually)
+        // Map back to DTO
         UserProfileDTO responseDto = modelMapper.map(savedProfile, UserProfileDTO.class);
         responseDto.setEmail(user.getEmail());
-
         return responseDto;
     }
+
 
     @Override
     public UserProfileDTO getProfile(String email) {

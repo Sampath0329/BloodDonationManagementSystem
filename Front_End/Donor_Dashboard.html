@@ -56,37 +56,28 @@
                     <form id="donorForm">
                         <div class="mb-3">
                             <label for="donorName" class="form-label">Donor Name</label>
-                            <input type="text" class="form-control" id="donorName" required>
+                            <input type="text" class="form-control" id="donorName" disabled>
                         </div>
                         <div class="mb-3">
                             <label for="donorAge" class="form-label">Age</label>
-                            <input type="number" class="form-control" id="donorAge" required>
+                            <input type="number" class="form-control" id="donorAge" disabled>
                         </div>
                         <div class="mb-3">
                             <label for="bloodGroup" class="form-label">Blood Group</label>
-                            <select class="form-select" id="bloodGroup" required>
-                                <option value="">Select</option>
-                                <option value="A+">A+</option>
-                                <option value="A-">A-</option>
-                                <option value="B+">B+</option>
-                                <option value="B-">B-</option>
-                                <option value="O+">O+</option>
-                                <option value="O-">O-</option>
-                                <option value="AB+">AB+</option>
-                                <option value="AB-">AB-</option>
-                            </select>
+                            <input type="text" class="form-control" id="bloodGroup" disabled>
+
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Gender</label>
                             <div>
-                                <input type="radio" name="gender" value="Male" checked> Male
-                                <input type="radio" name="gender" value="Female"> Female
+                                <input id="male" type="radio" name="gender" value="Male" > Male
+                                <input id="femail" type="radio" name="gender" value="Female"> Female
 <!--                                <input type="radio" name="gender" value="Other"> Other-->
                             </div>
                         </div>
                         <div class="mb-3">
                             <label for="contactNumber" class="form-label">Contact Number</label>
-                            <input type="tel" class="form-control" id="contactNumber" required>
+                            <input type="tel" class="form-control" id="contactNumber" disabled>
                         </div>
                         <div class="mb-3">
                             <label for="district" class="form-label">Select District</label>
@@ -121,11 +112,11 @@
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" required>
+                            <input type="email" class="form-control" id="email" disabled>
                         </div>
                         <div class="mb-3">
                             <label for="homeAddress" class="form-label">Home Address</label>
-                            <input type="text" class="form-control" id="homeAddress" required>
+                            <input type="text" class="form-control" id="homeAddress" disabled>
                         </div>
                         <!--<div class="mb-3">
                             <label for="hospitalName" class="form-label">Select Hospital</label>
@@ -255,16 +246,59 @@
         }
     });
 
-    document.getElementById("patientForm").addEventListener("submit", function(event) {
-        event.preventDefault();
-        alert("Blood request submitted successfully!");
-    });
 </script>
 
 
 <script>
 
     const BASE_URL = "http://localhost:8080/api/v1/donordashbord";
+
+    $(document).ready(function () {
+        console.log("Document is ready");
+        let username = localStorage.getItem("username");
+        let email = localStorage.getItem("email");
+
+        //  Get profile
+        if (email) {
+            $.ajax({
+                url: BASE_URL+"/" + email,
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("token") // if JWT protected
+                },
+                success: function (res) {
+                    console.log("Profile data:", res);
+
+                    console.log(res.data.gender)
+                    $("#donorAge").val(res.data.age);
+                    $("#email").val(res.data.email);
+                    $("#bloodGroup").val(res.data.bloodGroup);
+                    $("#contactNumber").val(res.data.contact);
+                    $("#homeAddress").val(res.data.address);
+
+                    if (res.data.gender === "Male") {
+                        $("#male").prop("checked", true);
+                        console.log("Male");
+                    } else if (res.data.gender === "Female") {
+                        $("#femail").prop("checked", true);
+                        console.log("Female");
+                    }
+
+
+
+
+                },
+                error: function (xhr) {
+                    console.error("Error fetching profile:", xhr.responseText);
+                }
+            });
+        } else {
+            alert("No user email found in local storage.");
+        }
+
+    });
+
+
 
     $("#donorForm").submit((event) => {
         event.preventDefault();
@@ -281,6 +315,10 @@
             hospitalName: $("#hospitalName").val(),
             lastDonationDate: $("#lastDonationDate").val()
         };
+
+        console.log(donor)
+
+
 
         $.ajax({
             url: `${BASE_URL}/save`,

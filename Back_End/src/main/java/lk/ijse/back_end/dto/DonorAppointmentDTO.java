@@ -2,6 +2,8 @@ package lk.ijse.back_end.dto;
 
 import lombok.*;
 
+import java.time.LocalDate;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -9,6 +11,7 @@ import lombok.*;
 @Builder
 public class DonorAppointmentDTO {
 
+    private Long id;
     private String donorName;
     private Integer donorAge;
     private String bloodGroup;
