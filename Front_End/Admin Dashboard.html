@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard | Blood Donation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card {
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8); /* Transparent effect */
+            border: 2px solid rgba(0, 0, 0, 0.2); /* Added border */
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        footer {
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <!-- BrandName on the left -->
+        <a class="navbar-brand"><b>Admin Dashboard</b></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links on the right -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="Home%20Page.html ">Home</a></li>
+<!--                <li class="nav-item"><a class="nav-link active" href="Hospital%20Dashboard.html">Hospital</a></li>-->
+<!--                <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>-->
+                <li class="nav-item"><a class="nav-link" href="LogOut.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="container mt-5">
+    <div class="row">
+<!--        <div class="col-md-4">-->
+<!--            <div class="card mb-3">-->
+<!--                <img src="images/blood_donate.png" class="card-img-top" alt="Donor Requests">-->
+<!--                <div class="card-body">-->
+<!--                    <h5 class="card-title">Donor's Requests</h5>-->
+<!--                    <p class="card-text">Manage and review all donor requests efficiently.</p>-->
+<!--                    <a href="Donors%20Requests.html" class="btn btn-danger">View Requests</a>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img src="images/blood_request.png" class="card-img-top" alt="Patient Requests">
+                <div class="card-body">
+                    <h5 class="card-title">Hospitals Requests</h5>
+                    <p class="card-text">Track and process blood requests from patients.</p>
+                    <a href="Hospitals_Requests.html" class="btn btn-success">View Requests</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img src="images/blood_bank.png" class="card-img-top" alt="Inventory Management">
+                <div class="card-body">
+                    <h5 class="card-title">Blood Bank Inventory Management</h5>
+                    <p class="card-text">Monitor blood stock and manage inventory.       </p>
+                    <a href="Hospital Blood Stock.html" class="btn btn-warning">Manage Blood Inventory</a>
+                </div>
+            </div>
+        </div>
+      <div class="col-md-4">
+        <div class="card mb-3">
+          <img src="images/blood_donate.png" class="card-img-top" alt="Blood Camping Request">
+          <div class="card-body">
+            <h5 class="card-title">Blood Camping Request</h5>
+            <p class="card-text">Create, manage, and track blood camping requests with ease.</p>
+            <a href="BloodCampingRequest.html" class="btn btn-danger">View Requests</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <div class="container">
+        <p>&copy; 2025 Blood Donation Management System. All Rights Reserved.</p>
+        <p>
+            <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a> |
+            <a href="#" class="text-white text-decoration-none me-3">Terms of Service</a> |
+            <a href="About%20Us.html" class="text-white text-decoration-none">Contact Us</a>
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #fff;
+        }
+        .profile-sidebar {
+            background: #c0392b; /* red */
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .profile-sidebar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid #fff;
+        }
+        .nav-button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            text-align: left;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-button:hover {
+            background: #fff;
+            color: #c0392b;
+        }
+        .content-area {
+            padding: 30px;
+            background: #fff;
+        }
+        h3 {
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background-color: #c0392b;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #a93226;
+        }
+        .btn-success {
+            background-color: #e74c3c;
+            border: none;
+        }
+        .btn-success:hover {
+            background-color: #c0392b;
+        }
+        .hidden {
+            display: none;
+        }
+        table th {
+            background: #c0392b;
+            color: #fff;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            cursor: pointer;
+            color: #c0392b;
+        }
+        .toggle-password:hover {
+            color: #a93226;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+<!--    &lt;!&ndash; BrandName on the left &ndash;&gt;-->
+<!--    <a class="navbar-brand" href="#"><b>Donor Dashboard</b></a>-->
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links on the right -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="Home%20Page.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Donor_Dashboard.html">Donor Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Donor_Profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" onclick="logout(event)" >Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid mb-0.5">
+    <div class="row">
+        <!-- Left Sidebar -->
+        <div class="col-md-3 profile-sidebar d-flex flex-column align-items-center">
+            <img src="https://placehold.co/120x120" alt="profile" />
+            <h4 id="leftSide_username"> </h4>
+
+            <!-- Navigation (flex-grow-1 to push logout down) -->
+            <div class="w-100 flex-grow-1">
+                <button class="nav-button" onclick="showSection('profile')">My Profile</button>
+                <button class="nav-button" onclick="showSection('password')">Change Password</button>
+                <button class="nav-button" onclick="showSection('donations')">Donation History</button>
+                <button class="nav-button" onclick="showSection('requests')">Requests</button>
+            </div>
+
+            <!-- Logout at bottom -->
+            <button onclick="logout(event)" class="nav-button mt-auto w-100">Logout</button>
+        </div>
+
+
+
+
+        <!-- Right Content Area -->
+        <div class="col-md-9 content-area">
+            <!-- Profile Section -->
+            <div id="profile">
+                <h3>My Profile</h3>
+                <!-- View Mode -->
+                <div id="profile-view">
+                    <div class="mb-4">
+                        <label class="form-label"><strong>User Name</strong></label>
+                        <input id="profile_view_username" type="text" class="form-control" disabled>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-5 mb-4">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Blood Group</strong></label>
+                                <input type="text" class="form-control" id="profile_view_blood_group" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>NIC ID</strong></label>
+                                <input type="text" class="form-control" id="profile_view_nic" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Driving License ID</strong></label>
+                                <input type="text" class="form-control" id="profile_view_driving_license" disabled>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label"><strong>Email</strong></label>
+                                <input type="email" class="form-control" id="profile_view_email" disabled>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 mb-4">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Age</strong></label>
+                                <input type="text" class="form-control" id="profile_view_age" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Address</strong></label>
+                                <input type="text" class="form-control" id="profile_view_address" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Contact</strong></label>
+                                <input type="text" class="form-control" id="profile_view_mobile_number" disabled>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Gender</strong></label>
+                                <input type="text" class="form-control" id="profile_view_gender" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <button class="btn btn-primary" onclick="toggleEdit(true)">Edit Profile</button>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="profile-edit" class="hidden">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">User Name</label>
+                            <input type="text" class="form-control" id="username" value="John Doe">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-5 mb-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Blood Group</label>
+                                    <select id="blood_group" class="form-control">
+                                        <option selected>O+</option>
+                                        <option>O-</option>
+                                        <option>A+</option>
+                                        <option>A-</option>
+                                        <option>B+</option>
+                                        <option>B-</option>
+                                        <option>AB+</option>
+                                        <option>AB-</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">NIC ID</label>
+                                    <input id="nic" type="text" class="form-control" >
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Driving License ID</label>
+                                    <input id="driving_license" type="text" class="form-control" >
+                                </div>
+                                <div class="mb-40">
+                                    <label class="form-label">Email</label>
+                                    <input id="email" type="email" class="form-control" >
+                                </div>
+                            </div>
+
+                            <div class="col-md-5 mb-3">
+                                <div class="mb-4">
+                                    <label class="form-label"><strong>Age</strong></label>
+                                    <input type="text" class="form-control" id="age" >
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label"><strong>Address</strong></label>
+                                    <input type="text" class="form-control" id="address" >
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Contact</label>
+                                    <input id="mobile_number" type="text" class="form-control" >
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Gender</label>
+                                    <select id="gender" class="form-control">
+                                        <option selected>Male</option>
+                                        <option>Female</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+
+
+
+                        <button type="button" onclick="UpdateUserProfile(event)" class="btn btn-success">Update Profile</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleEdit(false)">Cancel</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Password Section -->
+            <div id="password" class="hidden">
+                <h3>Change Password</h3>
+                <form>
+                    <div class="mb-3 position-relative">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-control" id="currentPassword">
+                        <i class="fa fa-eye toggle-password" onclick="togglePassword('currentPassword', this)"></i>
+                    </div>
+                    <div class="mb-3 position-relative">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="newPassword">
+                        <i class="fa fa-eye toggle-password" onclick="togglePassword('newPassword', this)"></i>
+                    </div>
+                    <div class="mb-3 position-relative">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirmPassword">
+                        <i class="fa fa-eye toggle-password" onclick="togglePassword('confirmPassword', this)"></i>
+                    </div>
+                    <button onclick="passwodChange(event)" class="btn btn-success">Update Password</button>
+                </form>
+            </div>
+
+
+            <!-- Donations Section -->
+            <div id="donations" class="hidden">
+                <h3>Donation History</h3>
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>2025-01-05</td><td>Colombo</td><td>Completed</td></tr>
+                    <tr><td>2024-10-20</td><td>Kandy</td><td>Completed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Requests Section -->
+            <div id="requests" class="hidden">
+                <h3>Blood Requests</h3>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Patient A - O+ - Pending
+                        <button class="btn btn-sm btn-danger" onclick="deleteRequest(this)">Delete</button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Patient B - A- - Completed
+                        <button class="btn btn-sm btn-danger" onclick="deleteRequest(this)">Delete</button>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+    $(document).ready(function () {
+        let username = localStorage.getItem("username");
+        let email = localStorage.getItem("email");
+        console.log(email)
+        if (username){
+            $("#profile_view_username").val(username);
+            $("#leftSide_username").text(username);
+
+            $("#username").val(username);
+            $("#profile_view_email").val(email);
+            $("#email").val(email);
+        }
+        let storedEmail = localStorage.getItem("email"); // email stored from login
+
+        //  Get profile
+        if (storedEmail) {
+            $.ajax({
+                url: "http://localhost:8080/api/v1/userprofile/" + storedEmail,
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("token") // if JWT protected
+                },
+                success: function (res) {
+                    console.log("Profile data:", res);
+                    $("#blood_group").val(res.data.bloodGroup);
+                    $("#profile_view_blood_group").val(res.data.bloodGroup);
+
+                    $("#nic").val(res.data.nicId);
+                    $("#profile_view_nic").val(res.data.nicId);
+
+                    $("#driving_license").val(res.data.drivingLicenseId);
+                    $("#profile_view_driving_license").val(res.data.drivingLicenseId);
+
+                    $("#mobile_number").val(res.data.contact);
+                    $("#profile_view_mobile_number").val(res.data.contact);
+
+
+                    $("#profile_view_age").val(res.data.age);
+                    $("#age").val(res.data.age);
+
+                    $("#profile_view_address").val(res.data.address);
+                    $("#address").val(res.data.address);
+
+                    $("#gender").val(res.data.gender);
+                    $("#profile_view_gender").val(res.data.gender);
+
+
+
+                    $("#leftSide_username").text(localStorage.getItem("username"));
+
+
+
+                },
+                error: function (xhr) {
+                    console.error("Error fetching profile:", xhr.responseText);
+                }
+            });
+        } else {
+            alert("No user email found in local storage.");
+        }
+
+
+
+    })
+
+
+    function setProfileDetails(data) {
+        $("#profile_view_blood_group").val(data.bloodGroup);
+        $("#profile_view_nic").val(data.nicId);
+        $("#profile_view_driving_license").val(data.drivingLicenseId);
+        $("#profile_view_email").val(data.email);
+        $("#profile_view_mobile_number").val(data.contact);
+        $("#profile_view_gender").val(data.gender);
+        $("#profile_view_agee").val(data.age);
+        $("#profile_view_address").val(data.address);
+
+    }
+
+
+    // section switching
+    function showSection(section) {
+        const sections = document.querySelectorAll('.content-area > div');
+        sections.forEach(div => div.classList.add('hidden'));
+        document.getElementById(section).classList.remove('hidden');
+    }
+
+    // profile edit toggle
+    function toggleEdit(isEdit) {
+        document.getElementById("profile-view").classList.toggle("hidden", isEdit);
+        document.getElementById("profile-edit").classList.toggle("hidden", !isEdit);
+    }
+
+    // delete request
+    function deleteRequest(button) {
+        if (confirm("Are you sure you want to delete this request?")) {
+            button.closest("li").remove();
+        }
+    }
+
+    function togglePassword(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    // ✅ Update user profile
+    function UpdateUserProfile(event) {
+        event.preventDefault(); // prevent form reload
+
+
+
+        const profileData = {
+            bloodGroup: $("#blood_group").val(),
+            nicId: $("#nic").val(),
+            drivingLicenseId: $("#driving_license").val(),
+            email: $("#email").val(),
+            contact: $("#mobile_number").val(),
+            age: $("#age").val(),
+            address: $("#address").val(),
+            gender:$("#gender").val()
+        };
+
+
+        const token = localStorage.getItem("token");
+
+        $.ajax({
+            url: "http://localhost:8080/api/v1/userprofile/save",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(profileData),
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            success: function (response) {
+                alert("Profile updated successfully!");
+                // ✅ Close edit mode
+                setProfileDetails(profileData);
+                toggleEdit(false);
+            },
+            error: function (xhr) {
+                console.error("Error:", xhr.status, xhr.responseText);
+                alert("Error updating profile: " + xhr.responseText);
+            }
+        });
+    }
+
+//     password change
+    function passwodChange(event) {
+        event.preventDefault();
+
+        const currentPassword = $("#currentPassword").val();
+        const newPassword = $("#newPassword").val();
+        const confirmPassword = $("#confirmPassword").val();
+
+        if (newPassword !== confirmPassword) {
+            alert("New password and confirm password do not match.");
+            return;
+        }
+
+        const email = localStorage.getItem("email");
+        if (!email) {
+            alert("No user email found in local storage.");
+            return;
+        }
+
+        const passwordData = {
+            email: localStorage.getItem("email"),
+            currentPassword: currentPassword,
+            newPassword: newPassword
+        };
+
+        $.ajax({
+            url: "http://localhost:8080/api/v1/userprofile/change-password",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(passwordData),
+            headers: {
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            success: function (response) {
+                alert("Password changed successfully!");
+                // Clear input fields
+                $("#currentPassword").val("");
+                $("#newPassword").val("");
+                $("#confirmPassword").val("");
+            },
+            error: function (xhr) {
+                console.error("Error:", xhr.status, xhr.responseText);
+                alert("Error changing password: " + xhr.responseText);
+            }
+        });
+    }
+
+</script>
+
+
+</body>
+</html>

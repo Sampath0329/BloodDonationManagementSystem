@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Camping Request</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fff;
+    }
+    h3 {
+      color: #c0392b;
+      margin-bottom: 20px;
+    }
+    .btn-danger {
+      background-color: #c0392b;
+      border: none;
+    }
+    .btn-danger:hover {
+      background-color: #a93226;
+    }
+    .card {
+      border: 1px solid #c0392b;
+      border-radius: 10px;
+    }
+    .card-header {
+      background: #c0392b;
+      color: #fff;
+      font-weight: 500;
+    }
+    .nav-btns {
+      margin-bottom: 20px;
+    }
+    .nav-btns .btn {
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="Home%20Page.html"><b>Blood Camping Request</b></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="Home%20Page.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Blood Camping</a></li>
+        <li class="nav-item"><a class="nav-link" href="Hospital_Profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="LogOut.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+
+  <!-- Top Navigation Buttons -->
+  <div class="nav-btns">
+    <button class="btn btn-danger" onclick="showSection('create')">Create Camping Request</button>
+    <button class="btn btn-outline-danger" onclick="showSection('view')">View Requests</button>
+  </div>
+
+  <!-- Create Request Form -->
+  <div id="create" class="section">
+    <div class="card mb-4">
+      <div class="card-header">Create New Request</div>
+      <div class="card-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Hospital/Organization Name</label>
+            <input type="text" class="form-control" placeholder="Enter hospital or organization name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" placeholder="Enter location">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Expected Donors</label>
+            <input type="number" class="form-control" placeholder="Number of expected donors">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Additional Notes</label>
+            <textarea class="form-control" rows="3" placeholder="Write any details..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Requests Table -->
+  <div id="view" class="section d-none">
+    <div class="card">
+      <div class="card-header">My Camping Requests</div>
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+          <tr>
+            <th>Hospital/Org</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Expected Donors</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>General Hospital</td>
+            <td>Colombo</td>
+            <td>2025-09-15</td>
+            <td>50</td>
+            <td><span class="badge bg-warning text-dark">Pending</span></td>
+            <td><button class="btn btn-sm btn-danger" onclick="deleteRequest(this)">Delete</button></td>
+          </tr>
+          <tr>
+            <td>City Medical Center</td>
+            <td>Kandy</td>
+            <td>2025-08-25</td>
+            <td>30</td>
+            <td><span class="badge bg-success">Approved</span></td>
+            <td><button class="btn btn-sm btn-danger" onclick="deleteRequest(this)">Delete</button></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.add('d-none'));
+    document.getElementById(sectionId).classList.remove('d-none');
+  }
+
+  function deleteRequest(button) {
+    if (confirm("Are you sure you want to delete this camping request?")) {
+      button.closest("tr").remove();
+    }
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
